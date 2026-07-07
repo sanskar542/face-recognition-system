@@ -1,149 +1,255 @@
-import React, { useState } from 'react'
-import CameraCapture from './CameraCapture'
+import React, { useState } from "react";
+import CameraCapture from "./CameraCapture";
+import {
+  User,
+  Phone,
+  Mail,
+  Camera,
+  UserPlus,
+  Lock,
+  ShieldCheck,
+} from "lucide-react";
 
+const RegistrationForm = () => {
+  const [name, setName] = useState("");
+  const [mobile, setMobile] = useState("");
+  const [email, setEmail] = useState("");
 
-const Registrationform = () => {
-  const [name , setName] = useState("");
-  const [mobile , setMobile] = useState("");
-  const [email , setEmail] = useState("");
+  const [showCamera, setShowCamera] = useState(false);
+  const [capturedImage, setCapturedImage] = useState("");
 
-  const [showCamera , setShowCamera ] = useState(false);
-  const [ capturedImage, setCapturedImage ] = useState('')
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
 
-  const handleInputChange = (e) =>{
-   const {name , value} =e.target;
-   if (name === "name"){
-    setName(value);
-   }else if (name === "mobile"){
-    setMobile(value);
-   }else if (name === "email" ){
-    setEmail(value);
-   }
+    if (name === "name") setName(value);
+    else if (name === "mobile") setMobile(value);
+    else if (name === "email") setEmail(value);
   };
+
   const openCamera = () => {
-  setShowCamera(true);
-};
+    setShowCamera(true);
+  };
 
+  const handleCapture = (image) => {
+    setCapturedImage(image);
+    setShowCamera(false);
+  };
 
-const handleCapture = (image) => {
-  setCapturedImage(image);
-  setShowCamera(false);
-};
+  const handleFormSubmit = (e) => {
+    e.preventDefault();
 
-
-  const handleFormSubmit =(event) =>{
-    event.preventDefault()
     const formData = {
       name,
       mobile,
       email,
-    }
-    console.log(formData)
-    setShowCamera(true)
-  }
-   
+    };
+
+    console.log(formData);
+
+    setShowCamera(true);
+  };
 
   return (
-    
-    <div className=' min-h-screen w-full bg-cover bg-center bg-no-repeat bg-[url("https://imgs.search.brave.com/nDh6cNF9tT0RwShkiyW_u7PoujSgEmvI8uqmzCjFF7o/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9zdGF0/aWMudmVjdGVlenku/Y29tL3N5c3RlbS9y/ZXNvdXJjZXMvdGh1/bWJuYWlscy8wODAv/NDc3LzY4Ni9zbWFs/bC92aW9sZXQtZ3J1/bmdlLWhpLXRlY2gt/YW5kLXNjaWVuY2Ut/bW90aW9uLWJhY2tn/cm91bmQtd2l0aC1o/dWQtZ2VhcnMtZGVz/aWduLXZpZGVvLmpw/Zw")]   '>
-           
-       
-        <div className='bg-transparent shadow-xl rounded-2xl p-20 w-full'>
-            <h2 className='text-5xl  font-bold text-center text-gray-800 mb-6 '>FACE RECOGNITION SYSTEM </h2>
-         </div> 
+    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 flex items-center justify-center p-6">
 
+      {/* Background Blur */}
+      <div className="absolute w-80 h-80 bg-cyan-500/20 rounded-full blur-3xl top-10 left-10"></div>
+      <div className="absolute w-80 h-80 bg-purple-500/20 rounded-full blur-3xl bottom-10 right-10"></div>
 
-        <form  
-        onSubmit ={handleFormSubmit}
-         className='space-y-20' >    
-      <div className='justify-between rounded-3xl shadow-2xl p-20 bg-transparent'>
-        <div className='flex justify-center items-center '>
-        <label className='flex align-item-center justify-center p-4 px-2 py-3 text-black font-medium mb-2'>Full Name</label>
-        <input className=' flex align-item-center justify-center p-4 px4 py-3  border rounded focus:ring-2 focus:ring-yellow-500 focus:outline-none' 
-        type='text' 
-        id='name' 
-        name='name'
-        value={name}
-        onChange={handleInputChange}
-         placeholder='Enter Name' />
+      <div className="relative max-w-6xl w-full bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl shadow-2xl overflow-hidden">
 
-      </div>
-      <div className='flex justify-center items-center '>          
-        <label className='flex align-item-center justify-center p-4 text-black font-medium mb-2'>Mobile</label>
-        <input className='flex align-item-center justify-center p-4 border rounded focus:ring-2 focus:ring-yellow-500 focus:outline-none' 
-        type="tel"
-        id='mobile'
-        name='mobile'
-        value={mobile}
-        onChange={handleInputChange}
-        placeholder='Enter Mobile no.' />
+        <div className="grid lg:grid-cols-2">
 
-      </div>
-      <div className='flex justify-center items-center '>     
-        <label className='flex align-item-center justify-center p-4 text-black font-medium mb-2'>Email ID</label>
-        <input className='flex align-item-center justify-center p-4  border rounded focus:ring-2 focus:ring-yellow-500 focus:outline-none' 
-        type="text" 
-        id='email' 
-        name='email'
-        value={email} 
-        onChange={handleInputChange}
-        placeholder='Enetr Email ID'/>
+          {/* LEFT SIDE */}
+
+          <div className="p-10 text-white flex flex-col justify-center bg-gradient-to-br from-indigo-700/40 to-cyan-600/30">
+
+            <div className="w-20 h-20 rounded-full bg-cyan-500 flex items-center justify-center shadow-lg">
+              <ShieldCheck size={40} />
+            </div>
+
+            <h1 className="text-5xl font-bold mt-8">
+              Face Recognition
+            </h1>
+
+            <p className="mt-6 text-gray-200 leading-7">
+              Register yourself securely using AI powered Face Recognition.
+              Capture your face once and unlock seamless authentication.
+            </p>
+
+            <div className="mt-10">
+
+              {capturedImage ? (
+                <img
+                  src={capturedImage}
+                  alt="Captured"
+                  className="rounded-2xl border-4 border-cyan-400 shadow-xl w-72"
+                />
+              ) : (
+                <div className="w-72 h-72 rounded-2xl border-2 border-dashed border-cyan-400 flex items-center justify-center text-gray-300">
+                  No Face Captured
+                </div>
+              )}
+
+            </div>
+
+          </div>
+
+          {/* RIGHT SIDE */}
+
+          <div className="bg-white p-10">
+
+            <h2 className="text-3xl font-bold text-slate-800">
+              Create Account
+            </h2>
+
+            <p className="text-gray-500 mt-2">
+              Register your information below
+            </p>
+
+            <form
+              onSubmit={handleFormSubmit}
+              className="space-y-6 mt-8"
+            >
+
+              {/* Name */}
+
+              <div>
+
+                <label className="text-sm font-semibold text-gray-600">
+                  Full Name
+                </label>
+
+                <div className="flex items-center mt-2 border rounded-xl px-4 py-3 focus-within:ring-2 focus-within:ring-cyan-500">
+
+                  <User className="text-gray-400" size={20} />
+
+                  <input
+                    type="text"
+                    name="name"
+                    value={name}
+                    onChange={handleInputChange}
+                    placeholder="Enter Full Name"
+                    className="w-full ml-3 outline-none"
+                  />
+
+                </div>
+
+              </div>
+
+              {/* Mobile */}
+
+              <div>
+
+                <label className="text-sm font-semibold text-gray-600">
+                  Mobile Number
+                </label>
+
+                <div className="flex items-center mt-2 border rounded-xl px-4 py-3 focus-within:ring-2 focus-within:ring-cyan-500">
+
+                  <Phone className="text-gray-400" size={20} />
+
+                  <input
+                    type="tel"
+                    name="mobile"
+                    value={mobile}
+                    onChange={handleInputChange}
+                    placeholder="Enter Mobile Number"
+                    className="w-full ml-3 outline-none"
+                  />
+
+                </div>
+
+              </div>
+
+              {/* Email */}
+
+              <div>
+
+                <label className="text-sm font-semibold text-gray-600">
+                  Email Address
+                </label>
+
+                <div className="flex items-center mt-2 border rounded-xl px-4 py-3 focus-within:ring-2 focus-within:ring-cyan-500">
+
+                  <Mail className="text-gray-400" size={20} />
+
+                  <input
+                    type="email"
+                    name="email"
+                    value={email}
+                    onChange={handleInputChange}
+                    placeholder="Enter Email Address"
+                    className="w-full ml-3 outline-none"
+                  />
+
+                </div>
+
+              </div>
+
+              {/* Capture */}
+
+              <button
+                type="button"
+                onClick={openCamera}
+                className="w-full flex justify-center items-center gap-3 bg-cyan-600 hover:bg-cyan-700 text-white py-4 rounded-xl font-semibold transition"
+              >
+                <Camera size={20} />
+                Capture Face
+              </button>
+
+              {/* Buttons */}
+
+              <div className="grid grid-cols-2 gap-4">
+
+                <button
+                  type="submit"
+                  className="bg-indigo-600 hover:bg-indigo-700 text-white py-3 rounded-xl font-semibold flex justify-center items-center gap-2 transition"
+                >
+                  <UserPlus size={18} />
+                  Register
+                </button>
+
+                <button
+                  type="button"
+                  className="bg-slate-800 hover:bg-black text-white py-3 rounded-xl font-semibold flex justify-center items-center gap-2 transition"
+                >
+                  <Lock size={18} />
+                  Unlock
+                </button>
+
+              </div>
+
+            </form>
+
+          </div>
+
         </div>
-      {/* <div className='flex justify-center items-center p-4 gap-6'>
-     
-        <button
-      type="button"
-      onClick={openCamera}
-      className="bg-amber-300 text-black rounded w-60 cursor-pointer px-10 py-3 font-semibold">
-  Capture
-</button>
-      </div> */}
 
-
-    
-      <div className='flex justify-center items-center p-4 gap-6'>
-
-        <button  type='submit'
-        className='bg-amber-300 text-black rounded  cursor-pointer active:scale-95 px-8 py-2 font-semibold '>
-        Register 
-            </button>
-
-        <button type='button'
-        className='bg-amber-300 text-black rounded  cursor-pointer active:scale-95 px-8 py-2 font-semibold '>
-            Unlock  
-            </button>
       </div>
-      </div>
-      </form>
+
+      {/* Camera Popup */}
 
       {showCamera && (
-        
-  <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50">
-    <div className="bg-white p-6 rounded-xl shadow-xl">
-      <CameraCapture onCapture={handleCapture} />
+        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex justify-center items-center z-50">
 
-      <button
-        onClick={() => setShowCamera(false)}
-        className="mt-4 bg-red-500 text-white  px-4 py-2 rounded"
-      >
-        close
-      </button>
+          <div className="bg-white rounded-3xl p-8 shadow-2xl">
+
+            <CameraCapture onCapture={handleCapture} />
+
+            <button
+              onClick={() => setShowCamera(false)}
+              className="w-full mt-5 bg-red-500 hover:bg-red-600 text-white py-3 rounded-xl font-semibold"
+            >
+              Close Camera
+            </button>
+
+          </div>
+
+        </div>
+      )}
     </div>
-  </div>
-)}
+  );
+};
 
-{capturedImage && (
-  <div className="flex justify-center mt-6">
-    <img
-      src={capturedImage}
-      alt="Captured Face"
-      className="w-64 rounded-lg shadow-lg"
-    />
-  </div>
-)}
-    </div>
-    
-  )
-}
-
-export default Registrationform
+export default RegistrationForm;
